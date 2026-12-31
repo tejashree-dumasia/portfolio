@@ -16,6 +16,8 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      homepage: ${{ steps.digest.outputs.homepage }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -26,6 +28,9 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - run: npm run build
+      - name: Record the expected homepage
+        id: digest
+        run: echo "homepage=$(sha256sum dist/index.html | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
       - name: Publish static files for Nginx
         working-directory: dist
         env:
@@ -44,3 +49,28 @@ jobs:
           test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
           gh auth setup-git
           git push origin HEAD:site
+
+  verify:
+    needs: deploy
+    permissions: {}
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - name: Wait for the public HTTPS homepage to match this build
+        env:
+          EXPECTED: ${{ needs.deploy.outputs.homepage }}
+        run: |
+          set -eu
+          test "${#EXPECTED}" = 64
+          for attempt in {1..12}; do
+            if curl --fail --silent --show-error --compressed \
+              --max-time 10 --max-filesize 2097152 --header 'Cache-Control: no-cache' \
+              --output homepage.html https://tejashreedumasia.me/ &&
+              echo "$EXPECTED  homepage.html" | sha256sum --check --status; then
+              echo "Public homepage matches the deployed build."
+              exit 0
+            fi
+            if [ "$attempt" -lt 12 ]; then sleep 20; fi
+          done
+          echo "::error::Published to site, but the HTTPS homepage could not be verified. Check portfolio-sync.timer, Nginx and upstream caches."
+          exit 1
