@@ -1,0 +1,254 @@
+{
+  "name": "Tejashree Dumasia",
+  "fullName": "Tejashree Vijay Dumasia",
+  "role": "Software Engineer",
+  "location": "Pune, India",
+  "email": "tej.dumasia@gmail.com",
+  "url": "https://tejashreedumasia.me",
+  "photo": "/media/tejashree.jpeg",
+  "available": true,
+  "seo": {
+    "title": "Tejashree Dumasia | Software Engineer & Full-Stack Developer",
+    "description": "Portfolio of Tejashree Dumasia, an MCA graduate and software engineer in Pune working with full-stack development, backend APIs, real-time systems and applied AI."
+  },
+  "links": {
+    "GitHub": "https://github.com/tejashree-dumasia",
+    "LinkedIn": "https://www.linkedin.com/in/tejashree-dumasia-79a285276",
+    "DataCamp": "https://www.datacamp.com/portfolio/tejdumasia"
+  },
+  "intro": "I’m a software engineer based in Pune. I build full‑stack web apps, backend APIs and tools that use AI.",
+  "bio": "I recently completed my MCA in Pune. During my internship at Trinetra Security System, I worked on everything from customer records to live video calls. I’m especially interested in how people work together, whether they’re editing a document or planning a trip.",
+  "languages": [
+    "English",
+    "Hindi",
+    "Marathi",
+    "Gujarati",
+    "Kannada"
+  ],
+  "projects": [
+    {
+      "title": "Draftly",
+      "category": "Collaborative document editor",
+      "summary": "Write and format documents, import text files and invite people to read or edit.",
+      "detail": "Draftly saves changes as you type. Each document has an owner who controls access. People can work on a shared draft at different times, with revisions tracked in PostgreSQL.",
+      "stack": [
+        "React",
+        "Tiptap",
+        "Express",
+        "PostgreSQL"
+      ],
+      "repo": "draftly",
+      "live": "https://draftly.tejashreedumasia.me",
+      "image": "/media/draftly.webp",
+      "featured": true
+    },
+    {
+      "title": "GoLocal",
+      "category": "Social trip planner",
+      "summary": "Plan a trip with friends using a shared itinerary, invitations and live chat.",
+      "detail": "I brought the itinerary and group conversation into the same workspace. Socket.io keeps updates in sync, and invitations work without installing an app.",
+      "stack": [
+        "React",
+        "Node.js",
+        "Socket.io",
+        "PostgreSQL"
+      ],
+      "repo": "golocal",
+      "featured": true
+    },
+    {
+      "title": "Document OCR API",
+      "category": "Document extraction",
+      "summary": "Turn scanned invoices, receipts and forms into structured JSON.",
+      "detail": "The caller supplies an output schema. OpenCV prepares the image, EasyOCR reads the text and Gemini maps the result to the requested fields.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "OpenCV",
+        "EasyOCR",
+        "Gemini"
+      ],
+      "repo": "document-ocr",
+      "featured": true
+    },
+    {
+      "title": "Natural Language Database Agent",
+      "category": "Database tools",
+      "summary": "Ask a PostgreSQL database questions in everyday language.",
+      "detail": "A command-line agent inspects the schema, runs bounded read-only SQL queries and explains the results. It can revise a query in response to database errors.",
+      "stack": [
+        "Node.js",
+        "LangChain.js",
+        "Gemini",
+        "PostgreSQL"
+      ],
+      "repo": "nlp2db",
+      "featured": true
+    },
+    {
+      "title": "NewsLens",
+      "category": "Text classification",
+      "summary": "Classify news by topic and compare prediction confidence.",
+      "detail": "An interactive app for individual articles and batches. It separates world, sports, business and science or technology news, with CSV export for further analysis.",
+      "stack": [
+        "Python",
+        "TensorFlow",
+        "Keras",
+        "NLTK",
+        "Streamlit"
+      ],
+      "repo": "NewsLens",
+      "featured": true
+    },
+    {
+      "title": "SkyGrid",
+      "category": "Weather dashboard",
+      "summary": "Explore current conditions and a five-day forecast for a city.",
+      "detail": "The dashboard uses custom React hooks for weather data. Backgrounds change with temperature, and the forecast includes visibility, pressure and sunset times.",
+      "stack": [
+        "React",
+        "Vite",
+        "Framer Motion",
+        "OpenWeatherMap"
+      ],
+      "repo": "SkyGrid",
+      "live": "https://sky-grid.vercel.app/",
+      "image": "/media/skygrid.webp",
+      "featured": true
+    },
+    {
+      "title": "Karewar Infracon",
+      "category": "Construction company website",
+      "summary": "Explore construction projects, services and workflows.",
+      "detail": "A responsive landing page with interactive tabs and a visual walkthrough of the company’s process.",
+      "stack": [
+        "HTML",
+        "CSS Grid",
+        "JavaScript"
+      ],
+      "repo": "karewar-landing-page",
+      "featured": true
+    },
+    {
+      "title": "Online Bookshop",
+      "category": "E-commerce",
+      "summary": "Search a catalog, manage a cart and place orders.",
+      "detail": "A Java application with REST endpoints for products and orders, backed by a relational database.",
+      "stack": [
+        "Spring Boot",
+        "Hibernate",
+        "React",
+        "MySQL"
+      ],
+      "featured": false
+    },
+    {
+      "title": "Forge",
+      "category": "Developer tooling · In development",
+      "summary": "Generate a starting directory structure for a C++ project.",
+      "detail": "The command-line tool creates source, include and build directories alongside boilerplate and a forge.toml file. CMake integration is planned.",
+      "stack": [
+        "C++",
+        "CLI"
+      ],
+      "featured": false
+    },
+    {
+      "title": "Investigating Netflix Movies",
+      "category": "Data analysis",
+      "summary": "Explore movie release dates, running times and genres.",
+      "detail": "A coursework project using filtering, aggregation and visualization to compare movie trends.",
+      "stack": [
+        "Python",
+        "Pandas",
+        "Matplotlib"
+      ],
+      "featured": false
+    },
+    {
+      "title": "NYC School Test Analysis",
+      "category": "Data analysis",
+      "summary": "Compare school SAT results across New York City boroughs.",
+      "detail": "I cleaned school-level data, grouped it by borough and compared results in a notebook.",
+      "stack": [
+        "Python",
+        "Pandas",
+        "Jupyter"
+      ],
+      "featured": false
+    },
+    {
+      "title": "Todo App",
+      "category": "Task manager",
+      "summary": "Create, complete and delete tasks in the browser.",
+      "detail": "A small exercise in DOM updates and managing interactive state with JavaScript.",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "repo": "todo-app",
+      "live": "https://tejashree-dumasia.github.io/todo-app/",
+      "featured": false
+    }
+  ],
+  "experience": [
+    {
+      "title": "Software Engineering Intern",
+      "company": "Trinetra Security System",
+      "dates": "Feb – Aug 2026",
+      "work": [
+        "Built responsive CRM screens and REST APIs for more than 500 records, with JWT authentication and role-based permissions.",
+        "Worked on live audio and video calls using React, WebRTC and LiveKit.",
+        "Built a pipeline that extracts audio with FFmpeg, transcribes it with Whisper and turns the transcript into a structured summary with Gemini."
+      ]
+    }
+  ],
+  "skills": {
+    "Languages": "JavaScript, TypeScript, Python, SQL, Java, C++",
+    "Frontend": "React, HTML, CSS, Tailwind CSS, TanStack Query, Zustand",
+    "Backend": "Node.js, Express, FastAPI, REST, Socket.io, WebRTC",
+    "Databases": "PostgreSQL, MySQL, relational design, connection pooling",
+    "Applied AI": "LangChain.js, Gemini, Whisper, EasyOCR, OpenCV, TensorFlow",
+    "Data & tools": "Pandas, NumPy, Git, Linux, Firebase, Postman, FFmpeg"
+  },
+  "education": [
+    {
+      "degree": "Master of Computer Applications",
+      "school": "PES Modern College of Engineering, Pune",
+      "year": 2026,
+      "cgpa": 7.48
+    },
+    {
+      "degree": "BBA in Computer Applications",
+      "school": "PES Modern College of Arts, Science and Commerce, Pune",
+      "year": 2024,
+      "cgpa": 9.16
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Associate AI Engineer for Developers",
+      "issuer": "DataCamp",
+      "url": "https://www.datacamp.com/certificate/AIEDA0016507167403"
+    },
+    {
+      "title": "Associate Data Scientist in Python",
+      "issuer": "DataCamp",
+      "url": "https://www.datacamp.com/certificate/DSA0019229844328"
+    },
+    {
+      "title": "ReactJS",
+      "issuer": "Frontend Masters"
+    },
+    {
+      "title": "Python for Machine Learning",
+      "issuer": "Udemy"
+    }
+  ],
+  "research": {
+    "title": "The Role of Explainable AI in Security Systems: A Survey of Transparent Threat Detection",
+    "url": "https://doi.org/10.55041/IJSREM64095",
+    "journal": "IJSREM · Vol. 10, Issue 5 · May 2026"
+  }
+}

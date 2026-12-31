@@ -1,0 +1,17 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.2",
+    "@fontsource/instrument-serif": "^6.0.1",
+    "astro": "^7.5.5",
+    "gsap": "^3.15.1",
+    "three": "^0.188.0"
+  }
+}

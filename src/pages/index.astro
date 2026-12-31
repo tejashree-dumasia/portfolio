@@ -1,0 +1,319 @@
+---
+import "@fontsource-variable/dm-sans";
+import "@fontsource/instrument-serif/latin-400.css";
+import "@fontsource/instrument-serif/latin-400-italic.css";
+import data from "../data/portfolio.json";
+import "../style.css";
+const [first, last] = data.name.split(" ");
+const mail = "mailto:" + data.email;
+const [draft, trip] = data.projects;
+const socials = Object.entries(data.links);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{data.seo.title}</title>
+    <meta name="description" content={data.seo.description} />
+    <link rel="canonical" href={data.url} />
+    <link rel="icon" href="/flower.svg" />
+    <meta property="og:title" content={data.seo.title} />
+    <meta property="og:description" content={data.seo.description} />
+    <meta property="og:image" content={data.url + data.photo} />
+  </head>
+  <body id="home">
+    <a href="#projects" class="skip">
+      Skip to projects
+    </a>
+    <header>
+      <a class="brand" href="#home">
+        <img src="/flower.svg" alt="" width="29" height="29" />
+        {first} D.
+      </a>
+      <nav aria-label="Main">
+        <a href="#projects">Work</a>
+        <a href="#experience">Experience</a>
+        <button data-open="about">About</button>
+      </nav>
+      <a href={mail} class="contact">
+        Get in touch <span>↗</span>
+      </a>
+    </header>
+    <main>
+      <section class="hero" aria-label="Introduction">
+        {data.available && (
+          <a class="available" href={"mailto:" + data.email}>
+            Open to work
+          </a>
+        )}
+        <div class="name">
+          <h1 aria-label={data.name}>
+            <span>{first}</span> <em>{last}</em>
+          </h1>
+          <button
+            class="portrait"
+            aria-label="About Tejashree"
+            data-open="about"
+          >
+            <img src={data.photo} alt="" fetchpriority="high" />
+            <span class="flower"></span>
+            <span class="hint">About me ↗</span>
+          </button>
+        </div>
+        <p>{data.intro}</p>
+        <div class="socials">
+          {socials.map(([label, href]) => (
+            <a href={href}>
+              {label} <span>↗</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="heading">
+          <h2>Selected work</h2>
+          <div class="views" role="group" aria-label="Project view">
+            <button aria-pressed="true" data-view="featured">
+              Featured
+            </button>
+            <button aria-pressed="false" data-view="all">
+              All projects ({data.projects.length})
+            </button>
+          </div>
+        </div>
+        <div class="covers">
+          {[draft, trip].map((p, i) => (
+            <button class="project" data-open={"project-" + i}>
+              <span
+                class:list={["poster", i ? "travel" : "writing"]}
+                aria-hidden="true"
+              >
+                {i === 0 ? (
+                  <>
+                    <span class="wordmark">
+                      <svg viewBox="0 0 40 40">
+                        <rect width="40" height="40" fill="#534cf4" rx="15" />
+                        <path
+                          d="M10 28l4-9 11-9 5 5-11 10-9 3m3-12h9"
+                          stroke="white"
+                          stroke-width="2"
+                          fill="none"
+                        />
+                      </svg>
+                      Draftly
+                    </span>
+                    <img src={draft.image} alt="" />
+                  </>
+                ) : (
+                  <>
+                    <svg
+                      class="map"
+                      viewBox="0 0 600 380"
+                      preserveAspectRatio="xMidYMid slice"
+                    >
+                      <defs>
+                        <pattern
+                          id="grid"
+                          width="62"
+                          height="46"
+                          patternUnits="userSpaceOnUse"
+                          patternTransform="rotate(-24)"
+                        >
+                          <path
+                            d="M0 46V0H62"
+                            fill="none"
+                            stroke="#fff6db"
+                            stroke-width="7"
+                          />
+                        </pattern>
+                      </defs>
+                      <path fill="#d1db9a" d="M0 0h600v380H0z" />
+                      <path
+                        fill="#faf0cd"
+                        d="M0 0h430l170 214v166H131L0 210z"
+                      />
+                      <path fill="#eedbb0" d="M0 0h310l290 296v84H160L0 210z" />
+                      <path fill="url(#grid)" d="M0 0h600v380H0z" />
+                      <path
+                        d="M0 280L330 140 467 0M0 79L600 238M367 380L181 0"
+                        stroke="#fff7dd"
+                        stroke-width="12"
+                        fill="none"
+                      />
+                      <path
+                        fill="#92cbd2"
+                        d="M-10 89Q91 327 200 312T480 279T610 128V390H-10"
+                      />
+                      <path
+                        d="M-10 89Q91 327 200 312T480 279T610 128"
+                        stroke="#fffcde"
+                        stroke-width="7"
+                        fill="none"
+                      />
+                      <path
+                        class="route"
+                        d="M-20 185Q54 265 147 241C277 208 83 112 206 79S320 162 390 126 496 34 632 48"
+                        fill="none"
+                        stroke="#d34520"
+                        stroke-dasharray="8 7"
+                        stroke-width="4"
+                      />
+                      <g transform="translate(456 80) rotate(12)">
+                        <path
+                          d="M0 0Q-60-59 0-68Q60-59 0 0"
+                          fill="#ef512b"
+                          stroke="white"
+                          stroke-width="4"
+                        />
+                        <circle cy="-43" r="10" fill="white" />
+                      </g>
+                    </svg>
+                    <span class="tripname">GoLocal</span>
+                  </>
+                )}
+              </span>
+              <span class="caption">
+                <strong>{p.title}</strong>
+                <span>{p.category}</span>
+                <b>↗</b>
+              </span>
+            </button>
+          ))}
+        </div>
+        <div class="rows">
+          {data.projects.map((p, i) => (
+            <button
+              class="row"
+              data-extra={i < 2 || !p.featured ? "true" : "false"}
+              data-open={"project-" + i}
+            >
+              <strong>{p.title}</strong>
+              <span>{p.category}</span>
+              <b>↗</b>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section id="experience" class="split">
+        <h2>Experience</h2>
+        {data.experience.map((e) => (
+          <article>
+            <small>{e.dates}</small>
+            <h3>{e.title}</h3>
+            <p>{e.company}</p>
+            <ul>
+              {e.work.map((w) => (
+                <li>{w}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </section>
+      <section class="split" id="background">
+        <h2>Background</h2>
+        <div>
+          <details id="skills">
+            <summary>Skills</summary>
+            {Object.entries(data.skills).map(([k, v]) => (
+              <p>
+                <strong>{k}</strong>
+                <br />
+                {v}
+              </p>
+            ))}
+          </details>
+          <details id="education">
+            <summary>Education</summary>
+            {data.education.map((e) => (
+              <p>
+                <strong>
+                  {e.degree} · {e.year}
+                </strong>
+                <br />
+                {e.school}
+                <br />
+                CGPA {e.cgpa}/10
+              </p>
+            ))}
+          </details>
+          <details id="certifications">
+            <summary>Certifications & courses</summary>
+            {data.certifications.map((c) => (
+              <p>
+                {c.url ? <a href={c.url}>{c.title} ↗</a> : c.title} · {c.issuer}
+              </p>
+            ))}
+          </details>
+          <details id="research">
+            <summary>Research</summary>
+            <p>
+              <a href={data.research.url}>{data.research.title} ↗</a>
+              <br />
+              {data.research.journal}
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer id="contact">
+      <h2>
+        Get in <em>touch</em>
+      </h2>
+      <a href={mail}>{data.email} ↗</a>
+      <div>
+        <span>
+          © {new Date().getFullYear()} {data.name}
+        </span>
+        <a href="#home">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <dialog id="about" aria-labelledby="about-title">
+      <button class="close" aria-label="Close">
+        ×
+      </button>
+      <img
+        class="full"
+        src={data.photo}
+        alt={data.fullName + " holding a sunflower bouquet"}
+      />
+      <h2 id="about-title">{data.fullName}</h2>
+      <small>
+        {data.role} · {data.location}
+      </small>
+      <p>{data.bio}</p>
+      <p>Languages · {data.languages.join(", ")}</p>
+      <a href={mail}>{data.email} ↗</a>
+    </dialog>
+    {data.projects.map((p, i) => (
+      <dialog id={"project-" + i} aria-labelledby={"title-" + i}>
+        <button class="close" aria-label="Close">
+          ×
+        </button>
+        <small>{p.category}</small>
+        <h2 id={"title-" + i}>{p.title}</h2>
+        <p>
+          {p.summary} {p.detail}
+        </p>
+        {p.image && (
+          <img
+            loading="lazy"
+            class="screen"
+            src={p.image}
+            alt={p.title + " screenshot"}
+          />
+        )}
+        <p class="stack">{p.stack.join(" · ")}</p>
+        <div class="socials">
+          {p.live && <a href={p.live}>Live site ↗</a>}
+          {p.repo && <a href={data.links.GitHub + "/" + p.repo}>GitHub ↗</a>}
+        </div>
+      </dialog>
+    ))}
+    <script src="../scripts/site.js"></script>
+  </body>
+</html>
