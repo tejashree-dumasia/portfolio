@@ -1,0 +1,26 @@
+name: Check portfolio
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: node --test
+      - run: npm run build
+      - name: Verify static output
+        run: |
+          test -s dist/index.html
+          grep -q 'id="browser-count"' dist/index.html
+          grep -q 'id="projects"' dist/index.html
