@@ -37,14 +37,10 @@ test("no requests without a valid configuration or on a preview host", async () 
   }
 });
 
-test("requests a consent-gated tracker and only a public aggregate", async () => {
+test("reading the public aggregate does not load the tracker", async () => {
   const { browser, counter, scripts, requests } = setup();
   await connect(counter, browser);
-  assert.equal(scripts.length, 1);
-  assert.equal(scripts[0].src, "https://admin.tejashreedumasia.me/tracker/v1/tracker.js");
-  assert.deepEqual(scripts[0].dataset, { site, consent: "required" });
-  assert.equal(scripts[0].referrerPolicy, "no-referrer");
-  assert.equal(scripts[0].crossOrigin, "anonymous");
+  assert.equal(scripts.length, 0);
   assert.equal(requests.length, 1);
   assert.equal(requests[0].url,
     "https://admin.tejashreedumasia.me/api/v1/public/sites/" + site + "/recognized-browsers");

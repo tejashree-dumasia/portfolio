@@ -87,7 +87,7 @@ const socials = Object.entries(data.links);
         </div>
         <div class="covers">
           {[draft, trip].map((p, i) => (
-            <button class="project" data-open={"project-" + i}>
+            <button class="project" data-open={"project-" + i} data-adminport-event={"project-open-" + i}>
               <span
                 class:list={["poster", i ? "travel" : "writing"]}
                 aria-hidden="true"
@@ -266,6 +266,19 @@ const socials = Object.entries(data.links);
       </h2>
       <a href={mail}>{data.email} ↗</a>
       <p id="browser-count" data-site={analytics.siteId} hidden></p>
+      {analytics.siteId && (
+        <details id="analytics-preferences" data-site={analytics.siteId} hidden>
+          <summary>Analytics preferences</summary>
+          <p>Allow optional analytics to measure visits and project engagement. You can withdraw here at any time.</p>
+          <button type="button" data-analytics="allow">Allow analytics</button>
+          <button type="button" data-analytics="deny">Decline analytics</button>
+          <div data-device-invite hidden>
+            <p>Register this browser to exclude your visits from the main analytics report.</p>
+            <button type="button" data-register-device>Register this browser</button>
+          </div>
+          <p role="status"></p>
+        </details>
+      )}
       <div>
         <span>
           © {new Date().getFullYear()} {data.name}
@@ -311,12 +324,13 @@ const socials = Object.entries(data.links);
         )}
         <p class="stack">{p.stack.join(" · ")}</p>
         <div class="socials">
-          {p.live && <a href={p.live}>Live site ↗</a>}
-          {p.repo && <a href={data.links.GitHub + "/" + p.repo}>GitHub ↗</a>}
+          {p.live && <a href={p.live} data-adminport-event={"project-demo-" + i}>Live site ↗</a>}
+          {p.repo && <a href={data.links.GitHub + "/" + p.repo} data-adminport-event={"project-source-" + i}>GitHub ↗</a>}
         </div>
       </dialog>
     ))}
     <script src="../scripts/site.js"></script>
+    <script src="../scripts/analytics.js"></script>
     <script>
       import { connect } from "../scripts/adminport.js";
       const counter = document.getElementById("browser-count");

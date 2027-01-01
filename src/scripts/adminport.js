@@ -8,20 +8,6 @@ export async function connect(counter, browser) {
   const site = counter.dataset.site;
   if (!uuid.test(site) || !sites.has(browser.location.origin)) return;
 
-  const { navigator, document } = browser;
-  if (!navigator.globalPrivacyControl && navigator.doNotTrack !== "1") {
-    // The v1 tracker owns the consent UI, collection and withdrawal lifecycle.
-    // It must refuse collection until the visitor explicitly opts in.
-    const tracker = document.createElement("script");
-    tracker.async = true;
-    tracker.crossOrigin = "anonymous";
-    tracker.referrerPolicy = "no-referrer";
-    tracker.dataset.site = site;
-    tracker.dataset.consent = "required";
-    tracker.src = origin + "/tracker/v1/tracker.js";
-    document.head.append(tracker);
-  }
-
   // Reading the anonymous aggregate must never count as a visit.
   try {
     const response = await browser.fetch(
