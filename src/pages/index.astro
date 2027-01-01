@@ -280,6 +280,10 @@ const analyticsSite = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[
           <p>Allow optional analytics to measure visits and project engagement on this site. You can withdraw anytime here.</p>
           <button type="button" data-analytics="allow">Allow analytics</button>
           <button type="button" data-analytics="deny">Decline analytics</button>
+          <div data-device-invite hidden>
+            <p>Register this browser so your visits are excluded from the main analytics report.</p>
+            <button type="button" data-register-device>Register this browser</button>
+          </div>
           <p role="status"></p>
         </details>
       )}
