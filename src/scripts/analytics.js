@@ -1,4 +1,20 @@
 const preferences = document.querySelector("#analytics-preferences");
+const counter = document.querySelector("#analytics-counter");
+
+if (counter) {
+  fetch("https://admin.tejashreedumasia.me/api/v1/public/visitors", {
+    credentials: "omit",
+    referrerPolicy: "no-referrer",
+    redirect: "error",
+  }).then(async response => {
+    if (!response.ok) return;
+    const { recognized_browsers: count, window_days: days } = await response.json();
+    if (!Number.isSafeInteger(count) || count < 0 || days !== 30) return;
+    counter.textContent = count.toLocaleString() +
+      (count === 1 ? " recognized browser" : " recognized browsers") + " in the past 30 days";
+    counter.hidden = false;
+  }).catch(() => {});
+}
 
 if (preferences) {
   const site = preferences.dataset.site;

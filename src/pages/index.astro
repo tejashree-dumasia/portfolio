@@ -283,6 +283,9 @@ const analyticsSite = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[
           <p role="status"></p>
         </details>
       )}
+      {analyticsSite && import.meta.env.PUBLIC_ADMINPORT_COUNTER === "true" && (
+        <p id="analytics-counter" hidden></p>
+      )}
     </footer>
 
     <dialog id="about" aria-labelledby="about-title">

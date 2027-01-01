@@ -28,6 +28,7 @@ jobs:
       - run: npm run build
         env:
           PUBLIC_ADMINPORT_SITE_ID: ${{ vars.PUBLIC_ADMINPORT_SITE_ID }}
+          PUBLIC_ADMINPORT_COUNTER: ${{ vars.PUBLIC_ADMINPORT_COUNTER }}
       - name: Publish static files for Nginx
         working-directory: dist
         env:
