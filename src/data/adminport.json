@@ -1,3 +1,5 @@
 {
-  "siteId": null
+  "siteId": null,
+  "heatmaps": false,
+  "diagnostics": false
 }

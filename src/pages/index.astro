@@ -73,7 +73,7 @@ const socials = Object.entries(data.links);
         </div>
       </section>
 
-      <section id="projects">
+      <section id="projects" data-adminport-zone="projects">
         <div class="heading">
           <h2>Selected work</h2>
           <div class="views" role="group" aria-label="Project view">
@@ -267,9 +267,12 @@ const socials = Object.entries(data.links);
       <a href={mail}>{data.email} ↗</a>
       <p id="browser-count" data-site={analytics.siteId} hidden></p>
       {analytics.siteId && (
-        <details id="analytics-preferences" data-site={analytics.siteId} hidden>
+        <details id="analytics-preferences" data-site={analytics.siteId} data-heatmaps={analytics.heatmaps || undefined} data-diagnostics={analytics.diagnostics || undefined} hidden>
           <summary>Analytics preferences</summary>
           <p>Allow optional analytics to measure visits and project engagement. You can withdraw here at any time.</p>
+          {(analytics.heatmaps || analytics.diagnostics) && (
+            <p>Analytics may include counts of clicks and scrolling or sampled load times and error categories. It excludes form entries and page recordings.</p>
+          )}
           <button type="button" data-analytics="allow">Allow analytics</button>
           <button type="button" data-analytics="deny">Decline analytics</button>
           <div data-device-invite hidden>
