@@ -8,6 +8,10 @@ const [first, last] = data.name.split(" ");
 const mail = "mailto:" + data.email;
 const [draft, trip] = data.projects;
 const socials = Object.entries(data.links);
+const configuredSite = import.meta.env.PUBLIC_ADMINPORT_SITE_ID || "";
+const analyticsSite = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(configuredSite)
+  ? configuredSite
+  : "";
 ---
 
 <!doctype html>
@@ -86,7 +90,7 @@ const socials = Object.entries(data.links);
         </div>
         <div class="covers">
           {[draft, trip].map((p, i) => (
-            <button class="project" data-open={"project-" + i}>
+            <button class="project" data-open={"project-" + i} data-adminport-event={"project-open-" + i}>
               <span
                 class:list={["poster", i ? "travel" : "writing"]}
                 aria-hidden="true"
@@ -270,6 +274,15 @@ const socials = Object.entries(data.links);
         </span>
         <a href="#home">Back to top ↑</a>
       </div>
+      {analyticsSite && (
+        <details id="analytics-preferences" data-site={analyticsSite}>
+          <summary>Analytics preferences</summary>
+          <p>Allow optional analytics to measure visits and project engagement on this site. You can withdraw anytime here.</p>
+          <button type="button" data-analytics="allow">Allow analytics</button>
+          <button type="button" data-analytics="deny">Decline analytics</button>
+          <p role="status"></p>
+        </details>
+      )}
     </footer>
 
     <dialog id="about" aria-labelledby="about-title">
@@ -309,11 +322,12 @@ const socials = Object.entries(data.links);
         )}
         <p class="stack">{p.stack.join(" · ")}</p>
         <div class="socials">
-          {p.live && <a href={p.live}>Live site ↗</a>}
-          {p.repo && <a href={data.links.GitHub + "/" + p.repo}>GitHub ↗</a>}
+          {p.live && <a href={p.live} data-adminport-event={"project-demo-" + i}>Live site ↗</a>}
+          {p.repo && <a href={data.links.GitHub + "/" + p.repo} data-adminport-event={"project-source-" + i}>GitHub ↗</a>}
         </div>
       </dialog>
     ))}
     <script src="../scripts/site.js"></script>
+    <script src="../scripts/analytics.js"></script>
   </body>
 </html>

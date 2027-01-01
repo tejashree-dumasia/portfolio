@@ -1,0 +1,64 @@
+const preferences = document.querySelector("#analytics-preferences");
+
+if (preferences) {
+  const site = preferences.dataset.site;
+  const key = "adminport:" + site + ":";
+  const status = preferences.querySelector("[role=status]");
+  let choice;
+  let pending;
+  try {
+    choice = localStorage.getItem(key + "consent");
+    pending = localStorage.getItem(key + "withdraw");
+  } catch {
+    // Private or restricted browsers can disallow local storage.
+  }
+  let loading;
+  function tracker() {
+    if (window.AdminPort) return Promise.resolve(window.AdminPort);
+    if (loading) return loading;
+    loading = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://admin.tejashreedumasia.me/tracker/v1/tracker.js";
+      script.dataset.site = site;
+      script.dataset.path = "/";
+      script.dataset.consent = "managed";
+      script.onload = () => resolve(window.AdminPort);
+      script.onerror = reject;
+      document.head.append(script);
+    }).catch(error => {
+      loading = null;
+      throw error;
+    });
+    return loading;
+  }
+  function describe(value) {
+    status.textContent = value === "allowed" ? "Analytics allowed." :
+      value === "denied" ? "Analytics declined." : "";
+    preferences.querySelector('[data-analytics="allow"]').setAttribute("aria-pressed", String(value === "allowed"));
+    preferences.querySelector('[data-analytics="deny"]').setAttribute("aria-pressed", String(value === "denied"));
+  }
+  describe(choice);
+  if (choice === "allowed" || pending) tracker().catch(() => {});
+  preferences.addEventListener("click", async event => {
+    const button = event.target.closest("[data-analytics]");
+    if (!button) return;
+    const allow = button.dataset.analytics === "allow";
+    choice = allow ? "allowed" : "denied";
+    try {
+      localStorage.setItem(key + "consent", choice);
+    } catch {
+      // A choice made without storage lasts for the current page.
+    }
+    describe(choice);
+    if (!allow && !loading && !window.AdminPort && !pending) return;
+    try {
+      const api = await tracker();
+      if (choice !== (allow ? "allowed" : "denied")) return;
+      if (api && !(await api.setConsent(allow)) && !allow) {
+        status.textContent = "Analytics stopped. Withdrawal will retry on your next visit.";
+      }
+    } catch {
+      if (allow && choice === "allowed") status.textContent = "Analytics is unavailable right now.";
+    }
+  });
+}
