@@ -3,6 +3,7 @@ import "@fontsource-variable/dm-sans";
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
 import data from "../data/portfolio.json";
+import analytics from "../data/adminport.json";
 import "../style.css";
 const [first, last] = data.name.split(" ");
 const mail = "mailto:" + data.email;
@@ -268,6 +269,20 @@ const analyticsSite = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[
         Get in <em>touch</em>
       </h2>
       <a href={mail}>{data.email} ↗</a>
+      <p id="browser-count" data-site={analytics.siteId} hidden></p>
+      {analytics.siteId && (
+        <details id="analytics-preferences" data-site={analytics.siteId} hidden>
+          <summary>Analytics preferences</summary>
+          <p>Allow optional analytics to measure visits and project engagement. You can withdraw here at any time.</p>
+          <button type="button" data-analytics="allow">Allow analytics</button>
+          <button type="button" data-analytics="deny">Decline analytics</button>
+          <div data-device-invite hidden>
+            <p>Register this browser to exclude your visits from the main analytics report.</p>
+            <button type="button" data-register-device>Register this browser</button>
+          </div>
+          <p role="status"></p>
+        </details>
+      )}
       <div>
         <span>
           © {new Date().getFullYear()} {data.name}
@@ -336,5 +351,10 @@ const analyticsSite = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[
     ))}
     <script src="../scripts/site.js"></script>
     <script src="../scripts/analytics.js"></script>
+    <script>
+      import { connect } from "../scripts/adminport.js";
+      const counter = document.getElementById("browser-count");
+      if (counter) void connect(counter, window);
+    </script>
   </body>
 </html>

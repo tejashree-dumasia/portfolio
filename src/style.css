@@ -431,6 +431,11 @@ footer h2 {
 footer > a {
   font-size: clamp(18px, 2vw, 28px);
 }
+#browser-count {
+  margin: 24px auto 0;
+  font-size: 14px;
+  color: var(--muted);
+}
 footer div {
   margin-top: 80px;
   color: var(--muted);

@@ -17,6 +17,10 @@ if (counter) {
 }
 
 if (preferences) {
+
+if (preferences && ["https://tejashreedumasia.me", "https://www.tejashreedumasia.me"].includes(location.origin) &&
+    !navigator.globalPrivacyControl && navigator.doNotTrack !== "1") {
+  preferences.hidden = false;
   const site = preferences.dataset.site;
   const key = "adminport:" + site + ":";
   const status = preferences.querySelector("[role=status]");
