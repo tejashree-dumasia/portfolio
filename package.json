@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "test": "node --check src/scripts/analytics.js && node --test",
     "preview": "astro preview"
   },
   "dependencies": {

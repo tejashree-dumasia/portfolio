@@ -9,10 +9,6 @@ const [first, last] = data.name.split(" ");
 const mail = "mailto:" + data.email;
 const [draft, trip] = data.projects;
 const socials = Object.entries(data.links);
-const configuredSite = import.meta.env.PUBLIC_ADMINPORT_SITE_ID || "";
-const analyticsSite = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(configuredSite)
-  ? configuredSite
-  : "";
 ---
 
 <!doctype html>
@@ -289,22 +285,6 @@ const analyticsSite = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[
         </span>
         <a href="#home">Back to top ↑</a>
       </div>
-      {analyticsSite && (
-        <details id="analytics-preferences" data-site={analyticsSite}>
-          <summary>Analytics preferences</summary>
-          <p>Allow optional analytics to measure visits and project engagement on this site. You can withdraw anytime here.</p>
-          <button type="button" data-analytics="allow">Allow analytics</button>
-          <button type="button" data-analytics="deny">Decline analytics</button>
-          <div data-device-invite hidden>
-            <p>Register this browser so your visits are excluded from the main analytics report.</p>
-            <button type="button" data-register-device>Register this browser</button>
-          </div>
-          <p role="status"></p>
-        </details>
-      )}
-      {analyticsSite && import.meta.env.PUBLIC_ADMINPORT_COUNTER === "true" && (
-        <p id="analytics-counter" hidden></p>
-      )}
     </footer>
 
     <dialog id="about" aria-labelledby="about-title">
