@@ -9,6 +9,9 @@ const [first, last] = data.name.split(" ");
 const mail = "mailto:" + data.email;
 const [draft, trip] = data.projects;
 const socials = Object.entries(data.links);
+const aggregate = analytics.mode === "aggregate";
+const eventLabel = (action: string, title: string) =>
+  ("project-" + action + "-" + title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")).slice(0, 64);
 ---
 
 <!doctype html>
@@ -87,7 +90,7 @@ const socials = Object.entries(data.links);
         </div>
         <div class="covers">
           {[draft, trip].map((p, i) => (
-            <button class="project" data-open={"project-" + i} data-adminport-event={"project-open-" + i}>
+            <button class="project" data-open={"project-" + i} data-adminport-event={"project-open-" + i} data-aggregate-event={eventLabel("open", p.title)}>
               <span
                 class:list={["poster", i ? "travel" : "writing"]}
                 aria-hidden="true"
@@ -190,6 +193,7 @@ const socials = Object.entries(data.links);
               class="row"
               data-extra={i < 2 || !p.featured ? "true" : "false"}
               data-open={"project-" + i}
+              data-aggregate-event={eventLabel("open", p.title)}
             >
               <strong>{p.title}</strong>
               <span>{p.category}</span>
@@ -265,8 +269,16 @@ const socials = Object.entries(data.links);
         Get in <em>touch</em>
       </h2>
       <a href={mail}>{data.email} ↗</a>
-      <p id="browser-count" data-site={analytics.siteId} hidden></p>
-      {analytics.siteId && (
+      {!aggregate && <p id="browser-count" data-site={analytics.siteId} hidden></p>}
+      {aggregate && analytics.siteId && (
+        <details id="aggregate-preferences" data-site={analytics.siteId} hidden>
+          <summary>Privacy and analytics</summary>
+          <p>This site counts page loads and clicks on project links. Campaign links may mark where a visit came from. The reports don’t use visitor IDs or record your location.</p>
+          <label><input type="checkbox" /> Opt out of aggregate analytics on this browser</label>
+          <p role="status"></p>
+        </details>
+      )}
+      {!aggregate && analytics.siteId && (
         <details id="analytics-preferences" data-site={analytics.siteId} data-heatmaps={analytics.heatmaps || undefined} data-diagnostics={analytics.diagnostics || undefined} hidden>
           <summary>Analytics preferences</summary>
           <p>Allow optional analytics to measure visits and project engagement. You can withdraw here at any time.</p>
@@ -327,8 +339,8 @@ const socials = Object.entries(data.links);
         )}
         <p class="stack">{p.stack.join(" · ")}</p>
         <div class="socials">
-          {p.live && <a href={p.live} data-adminport-event={"project-demo-" + i}>Live site ↗</a>}
-          {p.repo && <a href={data.links.GitHub + "/" + p.repo} data-adminport-event={"project-source-" + i}>GitHub ↗</a>}
+          {p.live && <a href={p.live} data-adminport-event={"project-demo-" + i} data-aggregate-event={eventLabel("demo", p.title)}>Live site ↗</a>}
+          {p.repo && <a href={data.links.GitHub + "/" + p.repo} data-adminport-event={"project-source-" + i} data-aggregate-event={eventLabel("source", p.title)}>GitHub ↗</a>}
         </div>
       </dialog>
     ))}
@@ -336,8 +348,11 @@ const socials = Object.entries(data.links);
     <script src="../scripts/analytics.js"></script>
     <script>
       import { connect } from "../scripts/adminport.js";
+      import { startAggregate } from "../scripts/aggregate.js";
       const counter = document.getElementById("browser-count");
       if (counter) void connect(counter, window);
+      const preferences = document.getElementById("aggregate-preferences");
+      if (preferences) startAggregate(window, preferences.dataset.site, preferences);
     </script>
   </body>
 </html>
