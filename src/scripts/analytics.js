@@ -34,6 +34,8 @@ if (preferences && ["https://tejashreedumasia.me", "https://www.tejashreedumasia
       script.dataset.site = site;
       script.dataset.path = "/";
       script.dataset.consent = "managed";
+      if (preferences.dataset.heatmaps === "true") script.dataset.heatmaps = "true";
+      if (preferences.dataset.diagnostics === "true") script.dataset.performance = "true";
       if (deviceInvite) script.dataset.suspended = "true";
       script.onload = () => resolve(window.AdminPort);
       script.onerror = reject;
